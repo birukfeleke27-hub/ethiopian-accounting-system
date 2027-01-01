@@ -28,3 +28,21 @@ class Customer(Base):
     company_id = Column(Integer, ForeignKey("companies.id"))
 
     company = relationship("Company", back_populates="customers")
+
+from sqlalchemy import Float, DateTime
+from datetime import datetime
+
+
+class Invoice(Base):
+    __tablename__ = "invoices"
+
+    id = Column(Integer, primary_key=True, index=True)
+    invoice_number = Column(String(100), unique=True, nullable=False)
+    company_id = Column(Integer, ForeignKey("companies.id"))
+    customer_id = Column(Integer, ForeignKey("customers.id"))
+    subtotal = Column(Float, nullable=False)
+    vat_rate = Column(Float, default=15.0)
+    vat_amount = Column(Float, nullable=False)
+    total_amount = Column(Float, nullable=False)
+    status = Column(String(30), default="draft")
+    created_at = Column(DateTime, default=datetime.utcnow)
