@@ -69,4 +69,6 @@ def create_customer(
 @app.get("/health")
 def health():
     return {"status": "healthy"}
+from backend.invoices import router as invoice_router
 
+app.include_router(invoice_router)
